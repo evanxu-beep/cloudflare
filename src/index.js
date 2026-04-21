@@ -78,7 +78,7 @@ const KEEN_LOADER_JS = `(function(g){
 			timestamp:new Date().toISOString()
 		};
 
-		fetch(PROXY||('https://api.keen.io/3.0/projects/'+PID+'/events/'+event),{
+		fetch(('https://api.keen.io/3.0/projects/'+PID+'/events/'+event),{
 			method:'POST',
 			headers:{'Authorization':WKEY,'Content-Type':'application/json'},
 			body:JSON.stringify(payload)
