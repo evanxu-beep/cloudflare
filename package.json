@@ -1,0 +1,14 @@
+{
+  "name": "keen-analytics-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker for Keen.io analytics with HTMLRewriter injection",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.21.0"
+  }
+}
