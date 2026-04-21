@@ -4,6 +4,7 @@
 	"main": "src/index.js",
 	"compatibility_date": "2025-06-17",
 	"vars": {
+		"ENVIRONMENT": "development",
 		"KEEN_PROJECT_ID": "YOUR_PROJECT_ID",
 		"KEEN_WRITE_KEY": "YOUR_WRITE_KEY",
 		"KEEN_IS_MULTIPAGE": "false",

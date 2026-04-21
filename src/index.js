@@ -90,13 +90,7 @@ const KEEN_LOADER_JS = `(function(g){
 		var p=location.pathname+location.search;
 		if(p===lastPath)return;
 		lastPath=p;
-		send('page_view',{
-			page_name:document.title||'unknown',
-			page_path:location.pathname,
-			page_url:location.href,
-			page_search:location.search,
-			page_hash:location.hash
-		});
+		send('strikingly_pageviews_uat');
 	}
 
 	// ----- 通用 event 监听（data-track-event）-----
@@ -158,6 +152,8 @@ class HeadInjector {
 function buildInitScript(env) {
 	const projectId = env.KEEN_PROJECT_ID || '';
 	const writeKey = env.KEEN_WRITE_KEY || '';
+	const isProduction = env.ENVIRONMENT === 'production';
+	const proxy = isProduction ? '/__keen/track' : '';
 
 	const keenConfig = JSON.stringify({
 		is_multipage: env.KEEN_IS_MULTIPAGE === 'true',
@@ -173,7 +169,7 @@ function buildInitScript(env) {
 	return `<script>
 window.__KEEN_PROJECT_ID__='${projectId}';
 window.__KEEN_WRITE_KEY__='${writeKey}';
-window.__KEEN_PROXY__='/__keen/track';
+window.__KEEN_PROXY__='${proxy}';
 window.__KEEN_CONFIG__=${keenConfig};
 </script><script src="/keen-loader.js"></script><script>window.KeenLoader&&window.KeenLoader.init();</script>`;
 }
